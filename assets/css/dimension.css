@@ -1,0 +1,21 @@
+/* The stills are transparent renders of the actual Three.js meshes. */
+:root{--still-hue:0deg}
+[data-theme=purple]{--still-hue:38deg}
+[data-theme=emerald]{--still-hue:-62deg}
+[data-theme=crimson]{--still-hue:118deg}
+.stage .scene{z-index:2;--still:url(../images/dimension-hero.webp);--still-size:100% 100%}
+.stage-tag,.stage-index{z-index:3}.stage-tag-bottom{bottom:3%}
+.scene::after,.project-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--still) center/var(--still-size,auto 100%) no-repeat;filter:hue-rotate(var(--still-hue))}
+.scene.dimension-live::after,.project-art.dimension-live::after{display:none}
+.scene canvas,.project-art canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene:not(.dimension-live) canvas,.project-art:not(.dimension-live) canvas{visibility:hidden}
+.project-art{height:clamp(170px,17vw,222px);overflow:hidden;background:radial-gradient(ellipse at 50% 65%,rgba(var(--rgb),.24),transparent 67%),linear-gradient(0deg,var(--glow),transparent 65%),var(--surface);isolation:isolate}
+.project-art::before{content:'';position:absolute;inset:23% -12% -5%;background:repeating-linear-gradient(90deg,transparent 0 29px,var(--border) 30px),repeating-linear-gradient(0deg,transparent 0 29px,var(--border) 30px);transform:perspective(215px) rotateX(43deg);mask-image:radial-gradient(ellipse,#000,transparent 74%)}
+.project-art span{z-index:1}
+.project-art svg{display:none}
+.art-1{--still:url(../images/dimension-commerce.webp)}
+.art-2{--still:url(../images/dimension-hardware.webp)}
+.art-3{--still:url(../images/dimension-clock.webp)}
+.dimension-toggle{position:absolute;z-index:3;left:1%;bottom:0;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--primary-light);padding:4px 12px;font-size:.75rem;min-height:34px}
+.dimension-toggle:hover{border-color:var(--primary)}
+@media(max-width:690px){.project-art{height:184px}.dimension-toggle{position:static;justify-self:center;margin:-4px 0 5px}}
